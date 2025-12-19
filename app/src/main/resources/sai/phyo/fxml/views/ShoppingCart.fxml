@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.SpinnerValueFactory.IntegerSpinnerValueFactory?>
+<?import javafx.geometry.Insets?>
+<?import java.lang.Double?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sai.phyo.fxml.controllers.ShoppingCartController"
+      spacing="15"
+      style="-fx-padding: 20;">
+
+    <!-- ============================================ -->
+    <!-- 1️⃣ USING CONSTANTS (fx:constant) -->
+    <!-- ============================================ -->
+    <Label text="Shopping Cart Application"
+           style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+    <!-- Using Double.NEGATIVE_INFINITY constant -->
+    <Label text="Product Details:"
+           style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+
+    <!-- Define constants in fx:define block -->
+    <fx:define>
+        <!-- Tax Rate as a Double value -->
+        <Double fx:value="0.1" fx:id="taxRate"/>
+
+        <!-- Constant: Default Product Price -->
+        <Double fx:value="29.99" fx:id="defaultPrice"/>
+    </fx:define>
+
+    <!-- ============================================ -->
+    <!-- INPUT SECTION -->
+    <!-- ============================================ -->
+    <HBox spacing="10" style="-fx-padding: 10; -fx-border-color: #ddd; -fx-border-radius: 5;">
+        <VBox spacing="5">
+            <Label text="Product Name:" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="productName"
+                       promptText="Enter product name"
+                       prefWidth="200"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Price:" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="priceInput"
+                       text="29.99"
+                       prefWidth="100"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Quantity:" style="-fx-font-weight: bold;"/>
+            <Spinner fx:id="quantitySpinner" prefWidth="80">
+                <valueFactory>
+                    <SpinnerValueFactory.IntegerSpinnerValueFactory min="1" max="100" initialValue="1"/>
+                </valueFactory>
+            </Spinner>
+        </VBox>
+		<VBox alignment="BOTTOM_CENTER">
+		<Button text="Add to Cart"
+                onAction="#handleAddToCart"
+                style="-fx-padding: 8; -fx-font-size: 12;"/>
+        </VBox>
+	</HBox>
+
+    <!-- ============================================ -->
+    <!-- 2️⃣ COPYING ELEMENTS (fx:copy) -->
+    <!-- ============================================ -->
+    <!-- Original label template for cart items -->
+    <fx:define>
+        <Label fx:id="cartItemTemplate"
+               text="Item: \$0.00"
+               style="-fx-font-size: 12; -fx-padding: 5;"/>
+    </fx:define>
+
+    <!-- Cart Items Section -->
+    <Label text="Cart Items:"
+           style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+
+    <VBox fx:id="cartItemsContainer"
+          spacing="8"
+          style="-fx-border-color: #eee; -fx-border-radius: 5; -fx-padding: 10;"/>
+
+    <!-- ============================================ -->
+    <!-- 3️⃣ REFERENCING ELEMENTS (fx:reference) -->
+    <!-- ============================================ -->
+    <!-- Calculation section uses references to input fields -->
+    <HBox spacing="20"
+          style="-fx-padding: 15; -fx-background-color: #f0f0f0; -fx-border-radius: 5;">
+
+        <!-- Subtotal display referencing priceInput -->
+        <VBox spacing="5">
+            <Label text="Subtotal:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="subtotalLabel" text="\$0.00"
+                   style="-fx-font-size: 14; -fx-text-fill: #2c3e50;"/>
+        </VBox>
+
+        <!-- Tax calculation (10% - using constant) -->
+        <VBox spacing="5">
+            <Label text="Tax (10%):" style="-fx-font-weight: bold;"/>
+            <Label fx:id="taxLabel" text="\$0.00"
+                   style="-fx-font-size: 14; -fx-text-fill: #e74c3c;"/>
+        </VBox>
+
+        <!-- Total (references subtotal and tax) -->
+        <VBox spacing="5">
+            <Label text="Total:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="totalLabel" text="\$0.00"
+                   style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+        </VBox>
+    </HBox>
+
+    <!-- ============================================ -->
+    <!-- 4️⃣ PROPERTY BINDING (text binding) -->
+    <!-- ============================================ -->
+    <!-- Status label with binding to show number of items -->
+    <Label fx:id="statusLabel"
+           text="0 items in cart"
+           style="-fx-font-size: 12; -fx-text-fill: #7f8c8d;"/>
+
+    <!-- Clear Cart Button -->
+    <Button text="Clear Cart"
+            onAction="#handleClearCart"
+            style="-fx-padding: 10; -fx-font-size: 12; -fx-text-fill: white; -fx-background-color: #e74c3c;"/>
+</VBox>

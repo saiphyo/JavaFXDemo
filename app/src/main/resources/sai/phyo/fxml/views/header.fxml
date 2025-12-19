@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sai.phyo.fxml.controllers.HeaderController"
+      spacing="20"
+      style="-fx-padding: 10; -fx-background-color: #34495e; -fx-border-color: #2c3e50; -fx-border-width: 0 0 2 0;">
+
+    <!-- Title Label -->
+    <Label text="My Application"
+           style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;"/>
+
+    <!-- Spacer (pushes buttons to right) -->
+    <Label style="-fx-text-fill: transparent;" HBox.hgrow="ALWAYS"/>
+
+    <!-- Buttons -->
+    <Button text="Home"
+            onAction="#handleHome"
+            style="-fx-padding: 8; -fx-font-size: 12;"/>
+    <Button text="Settings"
+            onAction="#handleSettings"
+            style="-fx-padding: 8; -fx-font-size: 12;"/>
+    <Button text="Exit"
+            onAction="#handleExit"
+            style="-fx-padding: 8; -fx-font-size: 12;"/>
+</HBox>

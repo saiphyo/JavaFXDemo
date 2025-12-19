@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.Button?>
+<?import javafx.geometry.Pos?>
+
+<!-- ROOT CONTAINER: Uses both attribute and property element properties -->
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sai.phyo.fxml.controllers.PropertyExampleController"
+      spacing="15"
+      style="-fx-background-color: #ecf0f1;">
+
+    <!-- ============== ATTRIBUTE-BASED PROPERTIES SECTION ============== -->
+    <VBox spacing="10"
+          style="-fx-border-color: #3498db; -fx-border-width: 2; -fx-padding: 15; -fx-border-radius: 5;">
+
+        <!-- Title: Using attributes for text, style, font size -->
+        <Label fx:id="attributeTitleLabel"
+               text="1. ATTRIBUTE-BASED PROPERTIES"
+               style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"
+               prefWidth="500"
+               wrapText="true" />
+
+        <!-- Explanation text area: Using attributes for prefWidth, prefHeight, visible -->
+        <TextArea fx:id="attributeExplanation"
+                  prefWidth="500"
+                  prefHeight="150"
+                  wrapText="true"
+                  editable="false" />
+    </VBox>
+
+    <!-- ============== PROPERTY ELEMENT-BASED SECTION ============== -->
+    <VBox spacing="10"
+          style="-fx-border-color: #e74c3c; -fx-border-width: 2; -fx-border-radius: 5;">
+
+        <!-- Using property element for padding -->
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15" />
+        </padding>
+
+        <!-- Title -->
+        <Label fx:id="propertyElementTitleLabel"
+               text="2. PROPERTY ELEMENT-BASED PROPERTIES"
+               style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"
+               wrapText="true" />
+
+        <!-- Explanation text area -->
+        <TextArea fx:id="propertyElementExplanation"
+                  prefWidth="500"
+                  prefHeight="150"
+                  wrapText="true"
+                  editable="false" />
+    </VBox>
+
+    <!-- ============== FORM EXAMPLE WITH GRIDPANE CONSTRAINTS ============== -->
+    <VBox spacing="10"
+          style="-fx-border-color: #27ae60; -fx-border-width: 2; -fx-border-radius: 5;">
+
+        <!-- Padding using property element -->
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15" />
+        </padding>
+
+        <!-- Form title -->
+        <Label text="3. GRIDPANE WITH CONSTRAINT PROPERTY ELEMENTS"
+               style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+        <!-- GridPane form with constraint property elements -->
+        <GridPane fx:id="formGrid"
+                  hgap="10"
+                  vgap="10"
+                  style="-fx-padding: 10; -fx-border-color: #bdc3c7; -fx-border-width: 1;">
+
+            <!-- Row 0: Name field with GridPane constraints as property elements -->
+            <Label text="Name:"
+                   style="-fx-font-weight: bold;">
+                <!-- Property element: GridPane.rowIndex -->
+                <GridPane.rowIndex>0</GridPane.rowIndex>
+                <!-- Property element: GridPane.columnIndex -->
+                <GridPane.columnIndex>0</GridPane.columnIndex>
+            </Label>
+
+            <TextField fx:id="nameField"
+                       promptText="Enter your name"
+                       prefWidth="250">
+                <!-- Constraint property elements -->
+                <GridPane.rowIndex>0</GridPane.rowIndex>
+                <GridPane.columnIndex>1</GridPane.columnIndex>
+            </TextField>
+
+            <!-- Row 1: Email field with GridPane constraints -->
+            <Label text="Email:"
+                   style="-fx-font-weight: bold;">
+                <GridPane.rowIndex>1</GridPane.rowIndex>
+                <GridPane.columnIndex>0</GridPane.columnIndex>
+            </Label>
+
+            <TextField fx:id="emailField"
+                       promptText="Enter your email"
+                       prefWidth="250">
+                <GridPane.rowIndex>1</GridPane.rowIndex>
+                <GridPane.columnIndex>1</GridPane.columnIndex>
+            </TextField>
+
+            <!-- Row 2: Phone field with GridPane constraints -->
+            <Label text="Phone:"
+                   style="-fx-font-weight: bold;">
+                <GridPane.rowIndex>2</GridPane.rowIndex>
+                <GridPane.columnIndex>0</GridPane.columnIndex>
+            </Label>
+
+            <TextField fx:id="phoneField"
+                       promptText="Enter your phone"
+                       prefWidth="250">
+                <GridPane.rowIndex>2</GridPane.rowIndex>
+                <GridPane.columnIndex>1</GridPane.columnIndex>
+            </TextField>
+        </GridPane>
+
+        <!-- Buttons: Using HBox children property element -->
+        <HBox spacing="10"
+              alignment="CENTER">
+
+            <Button text="Submit"
+                    style="-fx-padding: 10; -fx-font-size: 12; -fx-background-color: #27ae60; -fx-text-fill: white; -fx-cursor: hand;"
+                    prefWidth="100"
+                    onAction="#handleSubmitForm" />
+
+            <Button text="Clear"
+                    style="-fx-padding: 10; -fx-font-size: 12; -fx-background-color: #95a5a6; -fx-text-fill: white; -fx-cursor: hand;"
+                    prefWidth="100"
+                    onAction="#handleClearForm" />
+        </HBox>
+    </VBox>
+
+    <!-- ============== STATUS LABEL ============== -->
+    <Label fx:id="statusLabel"
+           text="Ready"
+           style="-fx-font-size: 12; -fx-padding: 10;">
+    </Label>
+
+</VBox>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sai.phyo.fxml.controllers.CardController"
+      spacing="8"
+      style="-fx-padding: 15; -fx-border-color: #bdc3c7; -fx-border-width: 1; -fx-border-radius: 5; -fx-background-color: #ecf0f1;">
+
+    <!-- Card Title -->
+    <Label fx:id="titleLabel"
+           text="Card Title"
+           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <!-- Card Description -->
+    <Label fx:id="descriptionLabel"
+           text="Card description goes here"
+           style="-fx-font-size: 12; -fx-text-fill: #7f8c8d; -fx-wrap-text: true;"/>
+</VBox>

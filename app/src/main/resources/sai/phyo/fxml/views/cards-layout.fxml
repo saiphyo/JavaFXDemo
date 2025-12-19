@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sai.phyo.fxml.controllers.CardsLayoutController"
+      spacing="15"
+      style="-fx-padding: 20; -fx-fill-height: true;">
+
+    <Label text="Product Cards"
+           style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <!-- Row 1: 3 Cards Side by Side -->
+    <HBox spacing="15" HBox.hgrow="ALWAYS">
+        <!-- Card 1 -->
+        <fx:include fx:id="card1" source="card.fxml" HBox.hgrow="ALWAYS"/>
+
+        <!-- Card 2 -->
+        <fx:include fx:id="card2" source="card.fxml" HBox.hgrow="ALWAYS"/>
+
+        <!-- Card 3 -->
+        <fx:include fx:id="card3" source="card.fxml" HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <!-- Row 2: More Cards -->
+    <HBox spacing="15" HBox.hgrow="ALWAYS">
+        <!-- Card 4 -->
+        <fx:include fx:id="card4" source="card.fxml" HBox.hgrow="ALWAYS"/>
+
+        <!-- Card 5 -->
+        <fx:include fx:id="card5" source="card.fxml" HBox.hgrow="ALWAYS"/>
+
+        <!-- Card 6 -->
+        <fx:include fx:id="card6" source="card.fxml" HBox.hgrow="ALWAYS"/>
+    </HBox>
+</VBox>

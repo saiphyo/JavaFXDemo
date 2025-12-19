@@ -1,0 +1,65 @@
+# Gradle
+/.gradle/
+/build/
+/**/build/
+/gradle-app.setting-store/
+.gradle/
+
+# Eclipse
+.classpath
+.project
+.settings/
+.externalToolBuilders/
+.metadata/
+.recommenders/
+bin/
+
+# IntelliJ / VS Code (if present)
+.idea/
+*.iml
+.vscode/
+
+# OS files (Windows / macOS)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Java artifacts
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.log
+hs_err_pid*
+*.pid
+
+# Test / coverage / reports
+jacoco.exec
+coverage/
+**/build/test-results/
+**/build/reports/
+
+# Temporary / working files
+*.tmp
+*.bak
+*.swp
+*~.nib
+
+# Gradle wrapper - keep wrapper scripts but ignore distribution caches
+/.gradle/
+/gradle/wrapper/dists/
+
+# IDE specific leftovers
+*.launch
+.settings/
+wtpmodules/
+*.tmproj
+
+# Other
+local.properties
+.terraform/

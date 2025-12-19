@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sai.phyo.fxml.controllers.LoginI18nController"
+      spacing="15"
+      style="-fx-padding: 25; -fx-alignment: center; -fx-background-color: #f5f5f5;">
+
+    <!-- Title using ResourceBundle -->
+    <Label text="%app.title"
+           style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Label text="%app.subtitle"
+           style="-fx-font-size: 12; -fx-text-fill: #7f8c8d;"/>
+
+    <!-- Welcome Message -->
+    <Label fx:id="welcomeLabel"
+           text="%message.welcome"
+           style="-fx-font-size: 14; -fx-text-fill: #27ae60; -fx-padding: 10 0;"/>
+
+    <!-- Username Field -->
+    <Label text="%label.username"
+           style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+    <TextField fx:id="usernameField"
+               promptText="%placeholder.username"
+               style="-fx-font-size: 14; -fx-padding: 10;"/>
+
+    <!-- Password Field -->
+    <Label text="%label.password"
+           style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+    <PasswordField fx:id="passwordField"
+                   promptText="%placeholder.password"
+                   style="-fx-font-size: 14; -fx-padding: 10;"/>
+
+    <!-- Buttons -->
+    <HBox spacing="10" style="-fx-alignment: center;">
+        <Button text="%button.login"
+                onAction="#handleLogin"
+                style="-fx-padding: 10 25; -fx-font-size: 14; -fx-background-color: #3498db; -fx-text-fill: white;"/>
+        <Button text="%button.clear"
+                onAction="#handleClear"
+                style="-fx-padding: 10 25; -fx-font-size: 14; -fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Status Message -->
+    <Label fx:id="statusLabel"
+           text=""
+           style="-fx-font-size: 12; -fx-padding: 10 0;"/>
+</VBox>
+
+

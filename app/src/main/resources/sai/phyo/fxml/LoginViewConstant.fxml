@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+
+<!-- THIS DOESN'T WORK -->
+<!-- <?import static sai.phyo.fxml.Constants.WINDOW_WIDTH?>
+<?import static sai.phyo.fxml.Constants.WINDOW_HEIGHT?> -->
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:id="rootPane"
+      fx:controller="sai.phyo.fxml.controllers.LoginControllerConstant"
+      alignment="CENTER"
+      >
+<!-- prefWidth="${WINDOW_WIDTH}" prefHeight="${WINDOW_HEIGHT}" -->
+
+
+    <Label fx:id="titleLabel" text="Login"/>
+    <TextField fx:id="usernameField" promptText="Username"/>
+    <Button fx:id="loginButton" text="Login" onAction="#handleLogin"/>
+</VBox>

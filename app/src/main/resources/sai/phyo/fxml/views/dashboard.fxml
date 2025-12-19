@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="sai.phyo.fxml.controllers.DashboardController"
+      spacing="0">
+
+    <!-- ========== INCLUDE SIDEBAR WITH fx:id ========== -->
+    <!-- fx:id="sidebar" means sidebarController will be injected -->
+    <fx:include fx:id="sidebar" source="sidebar.fxml"/>
+
+    <!-- Main Content Area -->
+    <VBox spacing="15"
+          style="-fx-padding: 20; -fx-fill-height: true;"
+          HBox.hgrow="ALWAYS">
+
+        <Label text="Dashboard Content"
+               style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+        <Label fx:id="contentLabel"
+               text="Select an item from the sidebar"
+               style="-fx-font-size: 14; -fx-text-fill: #7f8c8d;"/>
+
+        <Button text="Show Sidebar Status"
+                onAction="#showSidebarStatus"
+                style="-fx-padding: 10;"/>
+    </VBox>
+</HBox>
